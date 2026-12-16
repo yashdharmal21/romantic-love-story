@@ -711,3 +711,13 @@ body{cursor:auto}.cursor{display:none}.hero{background-size:cover;background-pos
 /* Image and layout repair */
 .anniversary-card{display:flex;flex-direction:column;max-width:850px;align-items:stretch}.anniversary-card img,.anniversary-card:nth-of-type(even) img{order:0;width:100%;height:auto;min-height:0;max-height:none;object-fit:contain;display:block;aspect-ratio:auto}.anniversary-card>div{padding:clamp(22px,5vw,48px)}.story-image img{height:auto;min-height:0;object-fit:contain;transform:none;animation:none}.polaroid img{height:auto;aspect-ratio:auto;object-fit:contain}.hero{background-repeat:no-repeat;background-position:center;background-size:cover;min-height:100svh;height:auto}.hero-overlay{background:linear-gradient(0deg,#03030ae0,#03030a30,#03030a80)}.moon{pointer-events:none}.letter-box{overflow-y:auto;max-height:85vh}.letter-box p{white-space:pre-line}.chapter-link{bottom:16px;right:16px}.nickname-popup{pointer-events:none}.anniversary-card [hidden]{display:none!important}.anniversary-letter p{overflow-wrap:anywhere}.anniversary-letter details summary{padding:8px 0}.station-lights{left:0}.train-story{overflow:hidden}.section-heading{margin-bottom:clamp(30px,6vw,80px)}
 @media(max-width:768px){.anniversary-card img{height:auto;min-height:0}.hero{background-size:contain;background-color:#080711}.hero-content{padding:20px}.main-title{font-size:clamp(2rem,8vw,3rem)}.loader-content h1{font-size:clamp(1.5rem,6vw,2rem)}.moon{display:none}.story-image{margin-top:30px}.polaroid{max-width:100%}.final-section h1{overflow-wrap:anywhere}.chapter-link{font-size:.75rem}.letter-box{padding:24px;padding-top:48px}.close-letter{top:5px;right:15px}}
+
+/* Consistent responsive image presentation */
+.hero{background-size:cover;background-position:center;background-repeat:no-repeat;overflow:hidden}
+.story-image{width:100%;min-width:0;overflow:hidden;border-radius:30px}
+.story-image img,.anniversary-card img,.polaroid img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;animation:none;transform:none}
+.story-image img:hover{transform:none}
+.anniversary-card img{max-height: min(80vh,850px);background:#080711}
+.polaroid{min-width:0}
+.letter-box{background-position:center;background-size:cover}
+@media(max-width:768px){.hero{background-size:contain;background-position:center;background-color:#080711}.hero-overlay{background:linear-gradient(0deg,#03030ae0,#03030a20,#03030a80)}.story-image{border-radius:18px}.story-image img{border-radius:18px}.anniversary-card img{max-height:none}.train-story{padding:22px 14px}.polaroid-container{gap:24px}}
