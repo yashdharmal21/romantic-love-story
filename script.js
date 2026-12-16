@@ -1,8 +1,5 @@
 // AOS INIT
-AOS.init({
-  duration: 1400,
-  once: true
-});
+if (window.AOS) AOS.init({duration: 850, once: true}); else document.documentElement.classList.add("no-aos");
 
 // WEBSITE OPEN
 
@@ -11,22 +8,11 @@ const loader = document.querySelector(".loader-screen");
 const site = document.getElementById("main-site");
 
 enterBtn.addEventListener("click", () => {
-
-  gsap.to(loader, {
-    opacity: 0,
-    duration: 1.5,
-    onComplete: () => {
-      loader.style.display = "none";
-      site.style.display = "block";
-
-      gsap.from(".hero-content", {
-        y: 80,
-        opacity: 0,
-        duration: 2
-      });
-    }
-  });
-
+  loader.style.display = "none";
+  site.style.display = "block";
+  window.scrollTo(0,0);
+  if (window.AOS) requestAnimationFrame(() => AOS.refreshHard());
+  if (window.gsap) gsap.from(".hero-content", {y: 24, opacity: 0, duration: 0.8});
 });
 
 // CUSTOM CURSOR
@@ -59,7 +45,7 @@ closeLetter.addEventListener("click", () => {
 const timer = document.getElementById("relationship-timer");
 
 // CHANGE THIS DATE
-const startDate = new Date("2025-01-01");
+const startDate = new Date("2026-05-28T00:00:00+05:30");
 
 function updateTimer() {
 
@@ -74,7 +60,7 @@ function updateTimer() {
   timer.innerHTML = `
     ${days} Days<br>
     ${hours} Hours<br>
-    ${minutes} Minutes
+    ${minutes} Minutes<br>\n    ${Math.floor(diff / 1000) % 60} Seconds
   `;
 
 }
@@ -160,3 +146,4 @@ style.innerHTML = `
 `;
 
 document.head.appendChild(style);
+ document.addEventListener("click", e => { const b=e.target.closest("[data-reveal]"); if(b){const p=document.getElementById(b.dataset.reveal); if(p){p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));}} });
