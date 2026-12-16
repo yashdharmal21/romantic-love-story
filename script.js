@@ -1,19 +1,11 @@
-// AOS INIT
-if (window.AOS) AOS.init({duration: 850, once: true}); else document.documentElement.classList.add("no-aos");
-
-// WEBSITE OPEN
-
+// Entry is handled immediately in index.html; animation libraries are optional.
 const enterBtn = document.getElementById("enter-btn");
-const loader = document.querySelector(".loader-screen");
 const site = document.getElementById("main-site");
-
 enterBtn.addEventListener("click", () => {
-  loader.style.display = "none";
-  site.style.display = "block";
-  window.scrollTo(0,0);
-  if (window.AOS) requestAnimationFrame(() => AOS.refreshHard());
-  if (window.gsap) gsap.from(".hero-content", {y: 24, opacity: 0, duration: 0.8});
-});
+  if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    gsap.from(".hero-content", {y:24, opacity:0, duration:0.8});
+  }
+}, {once:true});
 
 // CUSTOM CURSOR
 
@@ -60,7 +52,8 @@ function updateTimer() {
   timer.innerHTML = `
     ${days} Days<br>
     ${hours} Hours<br>
-    ${minutes} Minutes<br>\n    ${Math.floor(diff / 1000) % 60} Seconds
+    ${minutes} Minutes<br>
+    ${Math.floor(diff / 1000) % 60} Seconds
   `;
 
 }
@@ -92,7 +85,8 @@ function typeText() {
 
 typingElement.innerHTML = "";
 
-setTimeout(typeText, 2000);
+if (site.style.display === "block") typeText();
+else enterBtn.addEventListener("click", typeText, {once:true});
 
 // EASTER EGGS
 
@@ -106,6 +100,7 @@ const nicknames = [
 
 setInterval(() => {
 
+  if (site.style.display !== "block" || document.hidden) return;
   const bubble = document.createElement("div");
 
   bubble.classList.add("nickname-popup");
