@@ -15,7 +15,7 @@
     rel="stylesheet">
 
   <!-- AOS -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" media="print" onload="this.media='all'" />
 
   <!-- CSS -->
   <link rel="stylesheet" href="style.css" />
@@ -407,9 +407,17 @@ Thank you for becoming home without even trying 🫂
 
   <!-- SCRIPTS -->
 
-  <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-
+  <script>
+  document.getElementById("enter-btn").addEventListener("click", function () {
+    document.querySelector(".loader-screen").style.display = "none";
+    document.getElementById("main-site").style.display = "block";
+    window.scrollTo({top:0, behavior:"instant"});
+    if (window.AOS) requestAnimationFrame(() => AOS.refreshHard());
+  });
+  document.documentElement.classList.add("no-aos");
+  </script>
+  <script async src="https://unpkg.com/aos@2.3.1/dist/aos.js" onload="if(window.AOS){AOS.init({duration:850,once:true});document.documentElement.classList.remove('no-aos');AOS.refreshHard();}"></script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="script.js"></script>
 
 </body>
